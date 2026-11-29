@@ -118,3 +118,52 @@ body {
 h1 {
     color: #55cfff !important;
 }
+
+/* 星空の背景 */
+body {
+    background-color: #050b1a;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* 星を表示する */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(2px 2px at 100px 80px, #55cfff, transparent),
+        radial-gradient(1px 1px at 180px 120px, white, transparent),
+        radial-gradient(2px 2px at 230px 40px, #55cfff, transparent),
+        radial-gradient(1px 1px at 70px 170px, white, transparent),
+        radial-gradient(2px 2px at 150px 220px, #55cfff, transparent);
+
+    background-size: 250px 250px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+/* 星の点滅 */
+@keyframes twinkle {
+    0% {
+        opacity: 0.4;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* コンテンツを星より手前に表示 */
+header,
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
